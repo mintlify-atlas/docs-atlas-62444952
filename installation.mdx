@@ -1,0 +1,91 @@
+---
+title: "Installation"
+description: "Install ios-haptics from npm and start triggering haptic feedback in Safari on iOS."
+---
+
+## Install from npm
+
+<Steps>
+  <Step title="Install the package">
+    Install ios-haptics using your preferred package manager.
+
+    <CodeGroup>
+
+    ```bash npm
+    npm install ios-haptics
+    ```
+
+    ```bash yarn
+    yarn add ios-haptics
+    ```
+
+    ```bash pnpm
+    pnpm add ios-haptics
+    ```
+
+    ```bash bun
+    bun add ios-haptics
+    ```
+
+    </CodeGroup>
+  </Step>
+
+  <Step title="Import the library">
+    Import `haptic` into your module.
+
+    ```typescript
+    import { haptic } from 'ios-haptics'
+    ```
+
+    You can also import `supportsHaptics` if you need to check device support at runtime.
+
+    ```typescript
+    import { haptic, supportsHaptics } from 'ios-haptics'
+    ```
+  </Step>
+
+  <Step title="Use it">
+    Call `haptic()` on any user interaction. Use `haptic.confirm()` for success states and `haptic.error()` for errors.
+
+    ```typescript
+    // Single tap — general feedback
+    haptic()
+
+    // Double tap — confirmation
+    haptic.confirm()
+
+    // Triple tap — error
+    haptic.error()
+    ```
+  </Step>
+</Steps>
+
+<Note>
+  ios-haptics is ESM-only (`"type": "module"` in package.json). Make sure your project supports ES modules before installing.
+</Note>
+
+## CDN usage
+
+You can use ios-haptics directly from a CDN without a build step.
+
+```html
+<script type="module">
+  import { haptic } from 'https://esm.sh/ios-haptics'
+
+  document.querySelector('button').addEventListener('click', () => {
+    haptic()
+  })
+</script>
+```
+
+Alternatively, use unpkg:
+
+```html
+<script type="module">
+  import { haptic } from 'https://unpkg.com/ios-haptics/dist/index.js'
+
+  document.querySelector('button').addEventListener('click', () => {
+    haptic()
+  })
+</script>
+```

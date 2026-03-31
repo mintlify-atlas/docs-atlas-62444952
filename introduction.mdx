@@ -1,0 +1,50 @@
+---
+title: "Introduction"
+description: "ios-haptics is a zero-dependency JavaScript library for haptic feedback in Safari on iOS, with an Android fallback via navigator.vibrate()."
+---
+
+ios-haptics triggers native haptic feedback in Safari on iOS using the `<input type="checkbox" switch />` element introduced in Safari 17.4. It fires the Taptic Engine directly — no native APIs, no permissions, no polyfills. On Android it falls back to `navigator.vibrate()` automatically.
+
+## Key features
+
+<CardGroup cols={2}>
+  <Card title="haptic()" icon="hand-pointer">
+    Triggers a single tap — the default haptic feedback for any interaction.
+  </Card>
+  <Card title="haptic.confirm()" icon="circle-check">
+    Triggers a double tap, ideal for confirming successful actions.
+  </Card>
+  <Card title="haptic.error()" icon="circle-xmark">
+    Triggers a triple tap to signal errors or destructive actions.
+  </Card>
+  <Card title="supportsHaptics" icon="mobile-screen">
+    A boolean you can read at runtime to detect whether the device supports haptics.
+  </Card>
+  <Card title="iOS Safari support" icon="apple">
+    Works on Safari 17.4+ using the checkbox switch trick to access the Taptic Engine.
+  </Card>
+  <Card title="Android fallback" icon="android">
+    Automatically falls back to `navigator.vibrate()` on supported Android browsers.
+  </Card>
+  <Card title="Zero dependencies" icon="feather">
+    The entire library is a single TypeScript file with no runtime dependencies.
+  </Card>
+  <Card title="TypeScript first" icon="brackets-curly">
+    Ships with full type definitions and clean IntelliSense support out of the box.
+  </Card>
+</CardGroup>
+
+<Note>
+  Haptic feedback requires iOS Safari 17.4 or later, or a browser that supports `navigator.vibrate()`. On desktop browsers and simulators, calls are silently ignored.
+</Note>
+
+## Get started
+
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Install ios-haptics from npm using your preferred package manager.
+  </Card>
+  <Card title="Quickstart" icon="bolt" href="/quickstart">
+    Trigger your first haptic in under a minute.
+  </Card>
+</CardGroup>

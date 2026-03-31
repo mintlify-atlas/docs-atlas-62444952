@@ -1,0 +1,44 @@
+---
+title: "Browser support"
+description: "Which browsers and devices support ios-haptics."
+---
+
+ios-haptics works across iOS and Android, with graceful degradation on unsupported platforms.
+
+## Support matrix
+
+| Platform | Browser | Support | Notes |
+| --- | --- | --- | --- |
+| iOS 17.4+ | Safari | Full haptic support | Uses the `<input switch>` checkbox trick |
+| iOS < 17.4 | Safari | No haptic | `<input switch>` not supported |
+| Android | Chrome / Firefox | Vibration only | Uses `navigator.vibrate()` |
+| Desktop | All | None | No haptic or vibration API available |
+| SSR | N/A | None | `supportsHaptics` returns `false` |
+
+<Note>
+  Calls to `haptic()` on unsupported devices are safely no-ops — no errors are thrown and nothing breaks.
+</Note>
+
+## Feature detection
+
+Use `supportsHaptics` to check for support before rendering haptic-related UI. This avoids showing UI hints on devices that will never fire a haptic.
+
+```typescript
+import { supportsHaptics } from 'ios-haptics'
+
+if (supportsHaptics) {
+  // show "tap for haptic feedback" hint
+}
+```
+
+`supportsHaptics` is `true` on any touchscreen device (iOS or Android) and `false` everywhere else, including SSR.
+
+## Testing
+
+<Warning>
+  Haptics do **not** fire in the iOS Simulator. You must test on a real physical device.
+</Warning>
+
+<Tip>
+  Use the [CodePen demo](https://codepen.io/tijnjh/pen/KwpgPqB) to test haptics on a real device without setting up a local dev server.
+</Tip>

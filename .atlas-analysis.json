@@ -1,0 +1,40 @@
+{
+  "projectType": "sdk-library",
+  "projectName": "ios-haptics",
+  "projectDescription": "A tiny JavaScript library that provides haptic feedback inside Safari on iOS using the checkbox switch input trick, with fallback support for Android via the Vibration API.",
+  "theme": "luma",
+  "primaryColor": "#cb0404",
+  "lightColor": "#f3d2d2",
+  "darkColor": null,
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get Started",
+        "pages": ["introduction", "installation", "quickstart"]
+      },
+      {
+        "group": "API Reference",
+        "pages": ["api/haptic", "api/supportsHaptics"]
+      },
+      {
+        "group": "Guides",
+        "pages": ["guides/how-it-works", "guides/browser-support", "guides/examples"]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Single haptic feedback via haptic()",
+    "Double rapid haptic for confirmation via haptic.confirm()",
+    "Triple rapid haptic for errors via haptic.error()",
+    "iOS Safari support using <input type='checkbox' switch /> trick",
+    "Android fallback via navigator.vibrate()",
+    "Zero dependencies, tiny bundle size",
+    "TypeScript support with full type definitions"
+  ],
+  "publicApiSurface": [
+    "haptic()",
+    "haptic.confirm()",
+    "haptic.error()",
+    "supportsHaptics"
+  ]
+}
